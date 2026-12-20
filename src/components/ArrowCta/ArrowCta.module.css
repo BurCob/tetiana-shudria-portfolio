@@ -1,0 +1,86 @@
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  border-radius: var(--radius-md);
+  font-family: var(--font-oswald), sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.cta svg {
+  flex-shrink: 0;
+}
+
+.primary {
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+.primary:hover {
+  background-color: var(--color-accent);
+  color: var(--color-black);
+}
+
+.primary:active {
+  transform: translateY(2px);
+  background-color: var(--color-accent-hover);
+}
+
+.secondary {
+  background-color: var(--color-white);
+  border: 2px solid var(--color-text-secondary);
+  color: var(--color-black);
+}
+
+.secondary:hover {
+  color: var(--color-black);
+  border-color: var(--color-black);
+}
+
+.secondary:active {
+  transform: translateY(2px);
+  color: var(--color-accent);
+  border-width: 1px;
+  border-color: var(--color-accent);
+}
+
+.muted {
+  gap: 16px;
+  background-color: var(--color-chip);
+  color: var(--color-black);
+  text-transform: none;
+  border-radius: var(--radius-cta);
+}
+
+.muted:hover {
+  background-color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+.muted:active {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-2px);
+}
+
+.accent {
+  background-color: var(--color-accent);
+  color: var(--color-ink);
+}
+
+.accent:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.accent:active {
+  transform: translateY(2px);
+}

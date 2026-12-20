@@ -1,59 +1,70 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import ArrowIcon from "@/components/ArrowIcon/ArrowIcon";
+import Container from "@/components/Container/Container";
+import SocialLinks from "@/components/SocialLinks/SocialLinks";
+import { NAV_HREFS } from "@/config/site";
+import { localePath, type Locale } from "@/i18n/config";
+import { useLocale } from "@/i18n/LocaleProvider";
 import css from "./Header.module.css";
 
-const nav = [
-  { label: "Проєкти", href: "#projects" },
-  { label: "Послуги", href: "#services" },
-  { label: "Про мене", href: "#about" },
-  { label: "Контакти", href: "#contacts" },
-];
-
 export default function Header() {
-  const [language, setLanguage] = useState<"UA" | "ENG">("UA");
+  const { locale, dictionary } = useLocale();
+  const copy = dictionary.header;
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hash, setHash] = useState("");
+
+  useEffect(() => {
+    const updateHash = () => setHash(window.location.hash);
+    updateHash();
+    window.addEventListener("hashchange", updateHash);
+    return () => window.removeEventListener("hashchange", updateHash);
+  }, []);
+
+  const localeHref = (nextLocale: Locale) => `${localePath(nextLocale)}${hash}`;
 
   const closeMenu = () => setMenuOpen(false);
+  const homeHref = localePath(locale);
 
   return (
     <header className={css.header}>
-      <div
-        className={`${css.container} ${menuOpen ? css.containerMenuOpen : ""}`}
+      <Container
+        className={`${css.bar} ${menuOpen ? css.barMenuOpen : ""}`}
       >
-        <a href="/" className={css.logo} aria-label="На головну">
+        <a href={homeHref} className={css.logo} aria-label={copy.home}>
           <span className={css.logoIcon} aria-hidden="true" />
         </a>
 
         <nav className={css.nav}>
-          {nav.map((item) => (
+          {NAV_HREFS.map((item) => (
             <a key={item.href} href={item.href} className={css.navLink}>
-              {item.label}
+              {copy.nav[item.id]}
             </a>
           ))}
         </nav>
 
         <div className={css.actions}>
           <div className={css.language}>
-            <button
-              type="button"
-              className={language === "UA" ? css.activeLanguage : ""}
-              onClick={() => setLanguage("UA")}
+            <a
+              href={localeHref("uk")}
+              className={locale === "uk" ? css.activeLanguage : ""}
+              aria-current={locale === "uk" ? "true" : undefined}
             >
               UA
-            </button>
+            </a>
             <span className={css.languageDivider}>/</span>
-            <button
-              type="button"
-              className={language === "ENG" ? css.activeLanguage : ""}
-              onClick={() => setLanguage("ENG")}
+            <a
+              href={localeHref("en")}
+              className={locale === "en" ? css.activeLanguage : ""}
+              aria-current={locale === "en" ? "true" : undefined}
             >
               ENG
-            </button>
+            </a>
           </div>
 
-          <a href="#brief" className={css.briefButton}>
-            ЗАПОВНИТИ БРИФ
+          <a href="#contacts" className={css.briefButton}>
+            {copy.brief}
           </a>
         </div>
 
@@ -61,7 +72,7 @@ export default function Header() {
           type="button"
           className={css.menuButton}
           onClick={() => setMenuOpen(!menuOpen)}
-          aria-label={menuOpen ? "Закрити меню" : "Відкрити меню"}
+          aria-label={menuOpen ? copy.closeMenu : copy.openMenu}
           aria-expanded={menuOpen}
         >
           {menuOpen ? (
@@ -77,7 +88,7 @@ export default function Header() {
                 strokeWidth="3"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                stroke="#171A17"
+                stroke="currentColor"
               />
             </svg>
           ) : (
@@ -90,7 +101,7 @@ export default function Header() {
             >
               <path
                 d="M5 9H35.9333M5 20.25H35.9333M5 31.7H35.9333"
-                stroke="#171A17"
+                stroke="currentColor"
                 strokeWidth="3"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -98,35 +109,27 @@ export default function Header() {
             </svg>
           )}
         </button>
-      </div>
+      </Container>
 
       {menuOpen && (
         <div className={css.mobileMenu}>
           <nav className={css.mobileNav}>
-            {nav.map((item) => (
+            {NAV_HREFS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 className={css.mobileNavLink}
                 onClick={closeMenu}
               >
-                {item.label}
+                {copy.nav[item.id]}
               </a>
             ))}
           </nav>
 
           <div className={css.mobileButtons}>
-            <a href="#brief" className={css.mobileButton} onClick={closeMenu}>
-              <span>ОБГОВОРИТИ ПРОЄКТ</span>
-              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path
-                  d="M3 10H17M11 4L17 10L11 16"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+            <a href="#contacts" className={css.mobileButton} onClick={closeMenu}>
+              <span>{copy.brief}</span>
+              <ArrowIcon size={17} />
             </a>
 
             <a
@@ -134,47 +137,30 @@ export default function Header() {
               className={`${css.mobileButton} ${css.mobileButtonSecondary}`}
               onClick={closeMenu}
             >
-              <span>ЗАПОВНИТИ БРИФ</span>
-              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path
-                  d="M3 10H17M11 4L17 10L11 16"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              <span>{copy.discuss}</span>
+              <ArrowIcon size={17} />
             </a>
           </div>
 
-          <div className={css.socials}>
+          <div className={css.languageMobile}>
             <a
-              href="https://t.me/TetyanaShudrya"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Telegram"
+              href={localeHref("uk")}
+              className={locale === "uk" ? css.activeLanguage : ""}
+              aria-current={locale === "uk" ? "true" : undefined}
             >
-              <img src="/icons/contacts/telegram.svg" alt="" />
+              UA
             </a>
-
+            <span className={css.languageDivider}>/</span>
             <a
-              href="https://www.behance.net/sudratetana"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Behance"
+              href={localeHref("en")}
+              className={locale === "en" ? css.activeLanguage : ""}
+              aria-current={locale === "en" ? "true" : undefined}
             >
-              <img src="/icons/contacts/behance.svg" alt="" />
-            </a>
-
-            <a
-              href="https://www.linkedin.com/in/shudriatetiana?utm_source=share_via&utm_content=profile&utm_medium=member_android"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-            >
-              <img src="/icons/contacts/linkedin.svg" alt="" />
+              ENG
             </a>
           </div>
+
+          <SocialLinks className={css.socials} />
         </div>
       )}
     </header>

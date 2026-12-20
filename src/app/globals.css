@@ -1,19 +1,28 @@
+/*
+  Responsive scale
+  1440 / 1200 / 900 / 600 / 390 / 375 / 340 / 320
+*/
+
 :root {
   --color-white: #ffffff;
   --color-background: #f8f9f6;
   --color-black: #171917;
+  --color-ink: #171a17;
   --color-text: #252725;
   --color-text-secondary: #6b6b66;
+  --color-secondary: #6b6b66;
 
   --color-accent: #d5f45b;
   --color-accent-hover: #b5d943;
+  --color-accent-pressed: #a8cc3a;
+  --color-accent-strong: #d5f36a;
 
   --color-border: #e8eae5;
+  --color-surface: #f0f2ed;
+  --color-chip: #eff0eb;
+  --color-muted: #d9ddd5;
+  --color-placeholder: #a4a49e;
   --color-error: #b42318;
-
-  --font-bebas: var(--font-bebas);
-  --font-oswald: var(--font-oswald);
-  --font-manrope: var(--font-manrope);
 
   --font-heading: var(--font-oswald);
   --font-primary: var(--font-manrope);
@@ -74,15 +83,16 @@
   --container-width: 1920px;
   --container-padding: clamp(32px, 8.33vw, 160px);
 
-  --section-spacing: 120px;
+  --section-spacing: 200px;
+  --radius-xs: 4px;
   --radius-sm: 6px;
+  --radius-cta: 12px;
   --radius-md: 16px;
   --radius-lg: 20px;
   --radius-full: 999px;
+  --radius-toast: 12px;
   --transition-fast: 0.2s ease;
   --transition-base: 0.3s ease;
-
-  --section-spacing: 200px;
 }
 
 * {
@@ -160,67 +170,6 @@ h5 {
   line-height: var(--h5-line-height);
 }
 
-.title {
-  font-family: var(--font-heading), sans-serif;
-  font-size: var(--title-size);
-  font-weight: var(--title-weight);
-  line-height: var(--title-line-height);
-}
-
-.subtitle {
-  font-family: var(--font-heading), sans-serif;
-  font-size: var(--subtitle-size);
-  font-weight: var(--subtitle-weight);
-  line-height: var(--subtitle-line-height);
-}
-
-.body-text {
-  font-family: var(--font-primary), sans-serif;
-  font-size: var(--body-size);
-  font-weight: var(--body-weight);
-  line-height: var(--body-line-height);
-}
-
-.menu-text {
-  font-family: var(--font-primary), sans-serif;
-  font-size: var(--menu-size);
-  font-weight: var(--menu-weight);
-  line-height: var(--menu-line-height);
-}
-
-.footer-text {
-  font-family: var(--font-primary), sans-serif;
-  font-size: var(--footer-size);
-}
-
-.label {
-  font-family: var(--font-primary), sans-serif;
-  font-size: var(--label-size);
-  font-weight: var(--label-weight);
-  line-height: var(--label-line-height);
-}
-
-.notification {
-  font-family: var(--font-primary), sans-serif;
-  font-size: var(--notification-size);
-  font-weight: var(--notification-weight);
-  line-height: var(--notification-line-height);
-}
-
-.main-button {
-  font-family: var(--font-heading), sans-serif;
-  font-size: var(--main-button-size);
-  font-weight: var(--main-button-weight);
-  line-height: var(--main-button-line-height);
-}
-
-.menu-button {
-  font-family: var(--font-heading), sans-serif;
-  font-size: var(--menu-button-size);
-  font-weight: var(--menu-button-weight);
-  line-height: var(--menu-button-line-height);
-}
-
 p {
   color: var(--color-text-secondary);
 }
@@ -257,6 +206,7 @@ ol {
   background-color: var(--color-accent);
   color: var(--color-black);
 }
+
 .container {
   width: 100%;
   max-width: var(--container-width);
@@ -293,11 +243,6 @@ main {
 
   main {
     padding-top: 80px;
-  }
-
-  .container {
-    padding-left: 20px;
-    padding-right: 20px;
   }
 }
 

@@ -2,43 +2,26 @@
 
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
+import ArrowCta from "@/components/ArrowCta/ArrowCta";
+import Container from "@/components/Container/Container";
+import { useLocale } from "@/i18n/LocaleProvider";
 import css from "./Services.module.css";
 
-const services = [
-  {
-    title: "Дизайн лендингу",
-    description:
-      "Для презентації одного продукту, послуги або спеціальної пропозиції на одній сторінці.",
-    image:
-      "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto/q_auto/Service_Image_4_ytukjd.png",
-    imageAlt: "Дизайн лендингу",
-  },
-  {
-    title: "Дизайн онлайн-сервісів",
-    description:
-      "Для платформ, де користувачі реєструються, керують своїми даними, замовленнями та іншими функціями.",
-    image:
-      "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto/q_auto/Service_Image_hwjdul.png",
-    imageAlt: "Дизайн онлайн-сервісу",
-  },
-  {
-    title: "Редизайн сайту",
-    description:
-      "Для оновлення застарілого дизайну, покращення структури та зручності наявного сайту.",
-    image:
-      "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto/q_auto/Service_Image_1_rmdxpg.png",
-    imageAlt: "Редизайн сайту",
-  },
-  {
-    title: "Дизайн мобільного застосунку",
-    description: "Для цифрових продуктів, якими користуються зі смартфона.",
-    image:
-      "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto/q_auto/Service_Image_2_iuni4o.png",
-    imageAlt: "Дизайн мобільного застосунку",
-  },
+const serviceImages = [
+  "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto/q_auto/Service_Image_4_ytukjd.png",
+  "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto/q_auto/Service_Image_hwjdul.png",
+  "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto/q_auto/Service_Image_1_rmdxpg.png",
+  "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto/q_auto/Service_Image_2_iuni4o.png",
 ] as const;
 
 export default function Services() {
+  const { dictionary } = useLocale();
+  const copy = dictionary.services;
+  const services = copy.items.map((item, index) => ({
+    ...item,
+    image: serviceImages[index],
+  }));
+
   const [activeIndex, setActiveIndex] = useState(0);
   const [revealedCount, setRevealedCount] = useState(1);
 
@@ -93,15 +76,11 @@ export default function Services() {
 
   return (
     <section className={css.services} id="services">
-      <div className={css.container}>
+      <Container className={css.inner}>
         <div className={css.content}>
           <div className={css.intro}>
-            <h2 className={css.title}>Мої послуги</h2>
-
-            <p className={css.description}>
-              Допомагаю втілювати цифрові проєкти в продуманий дизайн — від
-              структури та логіки до готового інтерфейсу
-            </p>
+            <h2 className={css.title}>{copy.title}</h2>
+            <p className={css.description}>{copy.description}</p>
           </div>
 
           <div className={css.serviceList}>
@@ -127,7 +106,6 @@ export default function Services() {
 
                     <span className={css.serviceText}>
                       <span className={css.serviceTitle}>{service.title}</span>
-
                       <span className={css.serviceDescription}>
                         {service.description}
                       </span>
@@ -163,27 +141,10 @@ export default function Services() {
           />
         </div>
 
-        <a href="#contacts" className={css.contactButton}>
-          <span>ОБГОВОРИТИ ПРОЄКТ</span>
-
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-          >
-            <path
-              d="M4 12H20M13 19L20 12L13 5"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </a>
-      </div>
+        <ArrowCta href="#contacts" className={css.contactButton}>
+          {copy.discuss}
+        </ArrowCta>
+      </Container>
     </section>
   );
 }

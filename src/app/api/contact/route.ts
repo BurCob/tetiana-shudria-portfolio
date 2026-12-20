@@ -1,34 +1,32 @@
 import nodemailer from "nodemailer";
+import {
+  EMAIL_REGEX,
+  isProjectValue,
+  type ProjectValue,
+} from "@/config/site";
+import { getDictionary } from "@/i18n/dictionaries";
+import { isLocale, type Locale } from "@/i18n/config";
 
-const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const allowedProjects = ["website", "web-interface", "mobile-app", "other"];
-
-const projectLabels: Record<string, string> = {
-  website: "Лендинг",
-  "web-interface": "Багатосторінковий сайт",
-  "mobile-app": "Мобільний сайт",
-  other: "Інше",
-};
+function resolveLocale(value: unknown): Locale {
+  return typeof value === "string" && isLocale(value) ? value : "uk";
+}
 
 export async function POST(request: Request) {
+  let locale: Locale = "uk";
+
   try {
     const body: Record<string, unknown> = await request.json();
+    locale = resolveLocale(body.locale);
+    const copy = getDictionary(locale);
 
     const name = typeof body.name === "string" ? body.name.trim() : "";
-
     const phone = typeof body.phone === "string" ? body.phone.trim() : "";
-
     const email = typeof body.email === "string" ? body.email.trim() : "";
-
     const project = typeof body.project === "string" ? body.project : "";
-
     const message = typeof body.message === "string" ? body.message.trim() : "";
 
     if (!name || !phone) {
-      return Response.json(
-        { error: "Вкажіть ім'я та номер телефону." },
-        { status: 400 }
-      );
+      return Response.json({ error: copy.api.missingContact }, { status: 400 });
     }
 
     if (
@@ -36,13 +34,10 @@ export async function POST(request: Request) {
       phone.length > 40 ||
       email.length > 254 ||
       message.length > 5000 ||
-      (email && !emailRegex.test(email)) ||
-      (project && !allowedProjects.includes(project))
+      (email && !EMAIL_REGEX.test(email)) ||
+      (project && !isProjectValue(project))
     ) {
-      return Response.json(
-        { error: "Перевірте правильність введених даних." },
-        { status: 400 }
-      );
+      return Response.json({ error: copy.api.invalidData }, { status: 400 });
     }
 
     const smtpUser = process.env.SMTP_USER;
@@ -53,7 +48,7 @@ export async function POST(request: Request) {
       console.error("SMTP environment variables are missing");
 
       return Response.json(
-        { error: "Поштовий сервіс не налаштований." },
+        { error: copy.api.mailUnavailable },
         { status: 500 }
       );
     }
@@ -66,44 +61,45 @@ export async function POST(request: Request) {
       },
     });
 
+    const projectLabel = project
+      ? copy.contacts.projectOptions[project as ProjectValue]
+      : copy.api.unspecified;
+
     await transporter.sendMail({
       from: {
         name: "Portfolio",
         address: smtpUser,
       },
-
       to: contactEmail,
-
       replyTo: email || undefined,
-
-      subject: "Нова заявка з портфоліо",
-
+      subject: copy.api.subject,
       text: `
-Нова заявка з сайту портфоліо.
+${copy.api.intro}
 
-Ім'я: ${name}
+${copy.api.name}: ${name}
 
-Номер телефону: ${phone}
+${copy.api.phone}: ${phone}
 
-Email: ${email || "Не вказано"}
+${copy.api.email}: ${email || copy.api.unspecified}
 
-Тип проєкту: ${project ? projectLabels[project] : "Не вказано"}
+${copy.api.project}: ${projectLabel}
 
-Повідомлення:
-${message || "Не вказано"}
+${copy.api.message}:
+${message || copy.api.unspecified}
       `,
     });
 
     return Response.json({
       success: true,
-      message: "Заявку успішно надіслано!",
+      message: copy.api.success,
     });
   } catch (error) {
     console.error("[CONTACT API ERROR]", error);
+    const copy = getDictionary(locale);
 
     return Response.json(
       {
-        error: "Не вдалося надіслати заявку. Спробуйте ще раз.",
+        error: copy.api.sendFailed,
       },
       { status: 500 }
     );
