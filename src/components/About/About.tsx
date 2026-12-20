@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Container from "@/components/Container/Container";
+import type { Dictionary } from "@/i18n/dictionaries";
 import css from "./About.module.css";
 import SkillsCloud from "./SkillsCloud/SkillsCloud";
 
@@ -7,10 +9,8 @@ const skills = [
   { title: "UI Design", tone: "gray" },
   { title: "Wireframing", tone: "gray" },
   { title: "Prototyping", tone: "white" },
-
   { title: "Website Design", tone: "white" },
   { title: "Visual Hierarchy", tone: "white" },
-
   { title: "User Flows", tone: "white" },
   { title: "Typography", tone: "lime" },
   { title: "UX Design", tone: "lime" },
@@ -18,14 +18,14 @@ const skills = [
   { title: "Responsive Design", tone: "white" },
 ] as const;
 
-export default function About() {
+export default function About({ copy }: { copy: Dictionary["about"] }) {
   return (
     <section className={css.about} id="about">
-      <div className={css.container}>
+      <Container className={css.inner}>
         <div className={css.imageWrapper}>
           <Image
             src="https://res.cloudinary.com/dprfmsunw/image/upload/f_auto,q_auto/img151_pkyqgd.png"
-            alt="Тетяна — UI/UX дизайнерка"
+            alt={copy.imageAlt}
             fill
             priority
             sizes="(max-width: 1100px) 100vw, 655px"
@@ -34,33 +34,19 @@ export default function About() {
         </div>
 
         <div className={css.content}>
-          <h2 className={css.title}>Про мене</h2>
+          <h2 className={css.title}>{copy.title}</h2>
 
           <div className={css.description}>
-            <p>
-              Привіт! Я Тетяна — UI/UX-дизайнерка, якій подобається
-              перетворювати складні ідеї на зрозумілі та продумані інтерфейси.
-            </p>
-
-            <p>
-              У дизайні для мене важливий баланс між естетикою та
-              функціональністю. Люблю працювати зі структурою, типографікою,
-              кольором і деталями, щоб кожен елемент мав своє місце та
-              призначення.
-            </p>
-
-            <p>
-              Мені близький уважний і послідовний підхід до роботи, відкритість
-              до нових ідей та постійне навчання. Вірю, що хороший дизайн
-              починається з розуміння людей, для яких він створюється.
-            </p>
+            {copy.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </div>
 
-          <h3 className={css.skillsTitle}>МОЇ НАВИЧКИ:</h3>
+          <h3 className={css.skillsTitle}>{copy.skillsTitle}</h3>
 
           <SkillsCloud skills={skills} />
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

@@ -1,17 +1,21 @@
 "use client";
 
 import { useState, type FocusEvent, type FormEvent } from "react";
+import Container from "@/components/Container/Container";
+import SocialLinks from "@/components/SocialLinks/SocialLinks";
+import { EMAIL_REGEX, PROJECT_VALUES } from "@/config/site";
+import { useLocale } from "@/i18n/LocaleProvider";
 import css from "./Contacts.module.css";
 import toast from "react-hot-toast";
 
-const projectOptions = [
-  { value: "website", label: "Лендинг" },
-  { value: "web-interface", label: "Багатосторінковий сайт" },
-  { value: "mobile-app", label: "Мобільний сайт" },
-  { value: "other", label: "Інше" },
-];
-
 export default function Contacts() {
+  const { locale, dictionary } = useLocale();
+  const copy = dictionary.contacts;
+  const projectOptions = PROJECT_VALUES.map((value) => ({
+    value,
+    label: copy.projectOptions[value],
+  }));
+
   const [projectValue, setProjectValue] = useState("");
   const [projectOpen, setProjectOpen] = useState(false);
   const [formValues, setFormValues] = useState({
@@ -43,16 +47,14 @@ export default function Contacts() {
     }
 
     if (name === "email" && value.trim()) {
-      return !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      return !EMAIL_REGEX.test(value);
     }
 
     return false;
   };
 
   const handleBlur = (
-    event: FocusEvent<
-      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-    >
+    event: FocusEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = event.currentTarget;
 
@@ -95,16 +97,17 @@ export default function Contacts() {
           email: data.get("email"),
           project: data.get("project"),
           message: data.get("message"),
+          locale,
         }),
       });
 
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.error || "Не вдалося надіслати заявку.");
+        throw new Error(result.error || copy.sendError);
       }
 
-      toast.success("Заявку успішно надіслано!");
+      toast.success(copy.success);
 
       formElement.reset();
 
@@ -124,11 +127,7 @@ export default function Contacts() {
         message: false,
       });
     } catch (error) {
-      toast.error(
-        error instanceof Error
-          ? error.message
-          : "Сталася помилка. Спробуйте ще раз."
-      );
+      toast.error(error instanceof Error ? error.message : copy.error);
     } finally {
       setIsSubmitting(false);
     }
@@ -136,57 +135,26 @@ export default function Contacts() {
 
   return (
     <section className={css.contacts} id="contacts">
-      <div className={css.container}>
+      <Container className={css.inner}>
         <div className={css.info}>
           <h2 className={css.title}>
-            МАЄТЕ ПРОЄКТ?
-            <span>ОБГОВОРИМО!</span>
+            {copy.titleLine1}
+            <span>{copy.titleLine2}</span>
           </h2>
 
-          <p className={css.description}>
-            Розкажіть, який дизайн вам потрібен: сайт, вебінтерфейс чи мобільний
-            застосунок. Я ознайомлюся з вашим запитом і відповім, щоб обговорити
-            деталі співпраці.
-          </p>
+          <p className={css.description}>{copy.description}</p>
 
-          <div className={css.socials}>
-            <a
-              href="https://t.me/TetyanaShudrya"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Telegram"
-            >
-              <img src="/icons/contacts/telegram.svg" alt="" />
-            </a>
-
-            <a
-              href="https://www.behance.net/sudratetana"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Behance"
-            >
-              <img src="/icons/contacts/behance.svg" alt="" />
-            </a>
-
-            <a
-              href="https://www.linkedin.com/in/shudriatetiana?utm_source=share_via&utm_content=profile&utm_medium=member_android"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-            >
-              <img src="/icons/contacts/linkedin.svg" alt="" />
-            </a>
-          </div>
+          <SocialLinks className={css.socials} />
         </div>
 
         <form className={css.form} onSubmit={handleSubmit} noValidate>
           <div className={css.field}>
-            <label htmlFor="name">Ім’я*</label>
+            <label htmlFor="name">{copy.name}</label>
             <input
               id="name"
               name="name"
               type="text"
-              placeholder="Прізвище Ім’я"
+              placeholder={copy.namePlaceholder}
               required
               value={formValues.name}
               onChange={(e) => {
@@ -202,7 +170,7 @@ export default function Contacts() {
           </div>
 
           <div className={css.field}>
-            <label htmlFor="phone">Номер телефону*</label>
+            <label htmlFor="phone">{copy.phone}</label>
             <input
               id="phone"
               name="phone"
@@ -222,7 +190,7 @@ export default function Contacts() {
           </div>
 
           <div className={css.field}>
-            <label htmlFor="email">Email</label>
+            <label htmlFor="email">{copy.email}</label>
             <input
               id="email"
               name="email"
@@ -234,7 +202,7 @@ export default function Contacts() {
           </div>
 
           <div className={`${css.field} ${css.projectField}`}>
-            <label id="project-label">Тип проєкту</label>
+            <label id="project-label">{copy.project}</label>
 
             <input type="hidden" name="project" value={projectValue} />
 
@@ -245,12 +213,11 @@ export default function Contacts() {
               data-selected={Boolean(projectValue)}
               aria-labelledby="project-label"
               aria-expanded={projectOpen}
-              aria-invalid={errors.project}
               onClick={() => setProjectOpen((prev) => !prev)}
             >
               <span>
                 {projectOptions.find((option) => option.value === projectValue)
-                  ?.label || "Оберіть варіант"}
+                  ?.label || copy.projectPlaceholder}
               </span>
 
               <span className={css.projectArrow} />
@@ -279,11 +246,11 @@ export default function Contacts() {
           </div>
 
           <div className={`${css.field} ${css.messageField}`}>
-            <label htmlFor="message">Повідомлення</label>
+            <label htmlFor="message">{copy.message}</label>
             <textarea
               id="message"
               name="message"
-              placeholder="Розкажіть про проєкт..."
+              placeholder={copy.messagePlaceholder}
               rows={3}
             />
           </div>
@@ -293,10 +260,10 @@ export default function Contacts() {
             type="submit"
             disabled={isSubmitting}
           >
-            НАДІСЛАТИ
+            {copy.submit}
           </button>
         </form>
-      </div>
+      </Container>
     </section>
   );
 }
