@@ -74,7 +74,7 @@ export default function Hero() {
 
         <div className={css.imageWrapper}>
           <Image
-            src="https://res.cloudinary.com/dprfmsunw/image/upload/f_auto,q_auto/hero_sk5jbk.png"
+            src="https://res.cloudinary.com/dprfmsunw/image/upload/f_auto/q_auto/portrait_yktloe.png"
             alt="Tetiana Shudria"
             width={385}
             height={505}
