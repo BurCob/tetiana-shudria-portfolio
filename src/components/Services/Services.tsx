@@ -2,6 +2,9 @@
 
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
+import ArrowCta from "@/components/ArrowCta/ArrowCta";
+import Container from "@/components/Container/Container";
+import { useLocale } from "@/i18n/LocaleProvider";
 import css from "./Services.module.css";
 
 const services = [
@@ -39,6 +42,13 @@ const services = [
 ] as const;
 
 export default function Services() {
+  const { dictionary } = useLocale();
+  const copy = dictionary.services;
+  const services = copy.items.map((item, index) => ({
+    ...item,
+    image: serviceImages[index],
+  }));
+
   const [activeIndex, setActiveIndex] = useState(0);
   const [revealedCount, setRevealedCount] = useState(1);
 
@@ -105,15 +115,11 @@ export default function Services() {
 
   return (
     <section className={css.services} id="services">
-      <div className={css.container}>
+      <Container className={css.inner}>
         <div className={css.content}>
           <div className={css.intro}>
-            <h2 className={css.title}>Мої послуги</h2>
-
-            <p className={css.description}>
-              Допомагаю втілювати цифрові проєкти в продуманий дизайн — від
-              структури та логіки до готового інтерфейсу
-            </p>
+            <h2 className={css.title}>{copy.title}</h2>
+            <p className={css.description}>{copy.description}</p>
           </div>
 
           <div className={css.serviceList}>
@@ -139,7 +145,6 @@ export default function Services() {
 
                     <span className={css.serviceText}>
                       <span className={css.serviceTitle}>{service.title}</span>
-
                       <span className={css.serviceDescription}>
                         {service.description}
                       </span>
@@ -175,27 +180,10 @@ export default function Services() {
           />
         </div>
 
-        <a href="#contacts" className={css.contactButton}>
-          <span>ОБГОВОРИТИ ПРОЄКТ</span>
-
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-          >
-            <path
-              d="M4 12H20M13 19L20 12L13 5"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </a>
-      </div>
+        <ArrowCta href="#contacts" className={css.contactButton}>
+          {copy.discuss}
+        </ArrowCta>
+      </Container>
     </section>
   );
 }

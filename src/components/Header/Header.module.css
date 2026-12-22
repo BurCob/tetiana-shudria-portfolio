@@ -8,18 +8,11 @@
   background-color: var(--color-background);
 }
 
-.container {
+.bar {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-
-  width: 100%;
-  max-width: 1920px;
-  margin-inline: auto;
-  padding-inline: clamp(32px, 8.33vw, 160px);
-
   min-height: clamp(72px, 4.58vw, 88px);
-  box-sizing: border-box;
 }
 
 .logo {
@@ -85,14 +78,20 @@
   white-space: nowrap;
 }
 
-.language {
-  display: none;
+.language,
+.languageMobile {
+  display: flex;
   align-items: center;
   gap: 3px;
   flex-shrink: 0;
 }
 
-.language button {
+.languageMobile {
+  display: none;
+}
+
+.language a,
+.languageMobile a {
   padding: 5px 0;
   background: transparent;
   color: var(--color-text-secondary);
@@ -103,11 +102,13 @@
   transition: color var(--transition-fast);
 }
 
-.language button:hover {
+.language a:hover,
+.languageMobile a:hover {
   color: var(--color-accent);
 }
 
-.language .activeLanguage {
+.language .activeLanguage,
+.languageMobile .activeLanguage {
   color: var(--color-black);
   font-weight: 700;
 }
@@ -125,7 +126,8 @@
   align-items: center;
   justify-content: center;
   gap: clamp(8px, 1.25vw, 24px);
-  width: clamp(150px, 13.02vw, 250px);
+  width: auto;
+  min-width: clamp(150px, 13.02vw, 250px);
   min-height: clamp(42px, 2.71vw, 52px);
   flex-shrink: 0;
   padding-inline: 12px;
@@ -164,10 +166,11 @@
 
 .menuButton {
   display: none;
+  color: var(--color-ink);
 }
 
 @media (max-width: 1200px) {
-  .container {
+  .bar {
     gap: 16px;
   }
 
@@ -190,7 +193,7 @@
 }
 
 @media (max-width: 900px) and (min-width: 601px) {
-  .container {
+  .bar {
     min-height: 72px;
     padding-inline: 24px;
     gap: 0;
@@ -215,10 +218,6 @@
     margin-left: 90px;
   }
 
-  .language {
-    display: none;
-  }
-
   .briefButton {
     width: 165px;
     height: 40px;
@@ -234,7 +233,7 @@
 }
 
 @media (max-width: 600px) {
-  .container {
+  .bar {
     position: relative;
     z-index: 1002;
 
@@ -332,7 +331,7 @@
 
     box-sizing: border-box;
     border: 1px solid var(--color-accent);
-    border-radius: 16px;
+    border-radius: var(--radius-md);
 
     background-color: var(--color-accent);
     color: var(--color-black);
@@ -374,6 +373,16 @@
     color: var(--color-accent-hover);
   }
 
+  .languageMobile {
+    display: flex;
+    margin-top: 40px;
+  }
+
+  .languageMobile a,
+  .languageMobile .languageDivider {
+    font-size: 20px;
+  }
+
   .socials {
     display: flex;
     align-items: center;
@@ -402,7 +411,7 @@
 }
 
 @media (max-width: 375px) {
-  .container {
+  .bar {
     height: 72px;
     min-height: 72px;
     padding: 16px;
@@ -429,7 +438,7 @@
 }
 
 @media (max-width: 320px) {
-  .container {
+  .bar {
     height: 64px;
     min-height: 64px;
     padding: 12px;

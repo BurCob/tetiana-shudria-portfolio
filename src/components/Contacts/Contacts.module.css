@@ -1,21 +1,16 @@
 .contacts {
   width: 100%;
-  height: 733px;
-  padding: 0px 8;
+  min-height: 733px;
+  height: auto;
+  padding-block: 0;
   background-color: var(--color-background);
   color: var(--color-black);
 }
 
-.container {
+.inner {
   display: grid;
   grid-template-columns: 1fr 0.85fr;
   gap: 100px;
-
-  width: 100%;
-  max-width: 1920px;
-  margin-inline: auto;
-  padding-inline: var(--container-padding);
-  box-sizing: border-box;
 }
 
 .info {
@@ -34,7 +29,7 @@
   line-height: 110%;
   letter-spacing: -0.01em;
   text-transform: uppercase;
-  color: #171a17;
+  color: var(--color-ink);
 }
 
 .title span {
@@ -49,7 +44,7 @@
   font-weight: 400;
   font-size: 18px;
   line-height: 133%;
-  color: #6b6b66;
+  color: var(--color-text-secondary);
 }
 
 .socials {
@@ -81,11 +76,6 @@
     hue-rotate(23deg) brightness(105%);
 }
 
-.socials a:hover img {
-  filter: brightness(0) saturate(100%) invert(83%) sepia(65%) saturate(500%)
-    hue-rotate(23deg) brightness(105%);
-}
-
 .form {
   display: flex;
   flex-direction: column;
@@ -102,7 +92,7 @@
   width: 100%;
   padding-top: 16px;
 
-  border-bottom: 2px solid #d9ddd5;
+  border-bottom: 2px solid var(--color-muted);
   transition: border-color var(--transition-fast);
 }
 
@@ -118,13 +108,13 @@
   border-bottom-color: var(--color-error);
 }
 
-.field:has(input:disabled, select:disabled, textarea:disabled) {
-  border-bottom-color: #d9ddd5;
+.field:has(input:disabled, textarea:disabled) {
+  border-bottom-color: var(--color-muted);
   cursor: not-allowed;
 }
 
-.field:has(input:disabled, select:disabled, textarea:disabled) label {
-  color: #d9ddd5;
+.field:has(input:disabled, textarea:disabled) label {
+  color: var(--color-muted);
 }
 
 .field label {
@@ -132,12 +122,11 @@
   font-weight: 400;
   font-size: 32px;
   line-height: 113%;
-  color: #171a17;
+  color: var(--color-ink);
   transition: color var(--transition-fast);
 }
 
 .field input,
-.field select,
 .field textarea {
   width: 100%;
   padding: 6px 0;
@@ -150,7 +139,7 @@
   font-weight: 400;
   font-size: 20px;
   line-height: 120%;
-  color: #171a17;
+  color: var(--color-ink);
 }
 
 .field input[aria-invalid="true"] {
@@ -167,39 +156,22 @@
 
 .field input::placeholder,
 .field textarea::placeholder {
-  color: #a4a49e;
-}
-
-.field select {
-  color: #a4a49e;
-  cursor: pointer;
-}
-
-.field select:valid {
-  color: var(--color-text);
+  color: var(--color-placeholder);
 }
 
 .field textarea {
   min-height: 80px;
   resize: none;
-
-  font-family: var(--font-manrope), sans-serif;
-  font-weight: 400;
-  font-size: 20px;
-  line-height: 120%;
-  color: #171a17;
 }
 
 .field input:focus,
-.field select:focus,
 .field textarea:focus {
   outline: none;
 }
 
 .field input:disabled,
-.field select:disabled,
 .field textarea:disabled {
-  color: #d9ddd5;
+  color: var(--color-muted);
   cursor: not-allowed;
 }
 
@@ -212,8 +184,8 @@
   -webkit-box-shadow: 0 0 0 1000px var(--color-background) inset;
   box-shadow: 0 0 0 1000px var(--color-background) inset;
 
-  -webkit-text-fill-color: #171a17;
-  caret-color: #171a17;
+  -webkit-text-fill-color: var(--color-ink);
+  caret-color: var(--color-ink);
 
   transition: background-color 9999s ease-out;
 }
@@ -230,7 +202,7 @@
   padding: 0 30px;
 
   border: none;
-  border-radius: 16px;
+  border-radius: var(--radius-md);
   background-color: var(--color-accent);
 
   font-family: var(--font-oswald), sans-serif;
@@ -238,10 +210,11 @@
   font-size: 24px;
   line-height: 133%;
   text-transform: uppercase;
-  color: #171a17;
+  color: var(--color-ink);
 
   cursor: pointer;
-  transition: background-color var(--transition-fast),
+  transition:
+    background-color var(--transition-fast),
     transform var(--transition-fast);
 }
 
@@ -260,52 +233,6 @@
 
 .projectField:hover {
   border-bottom-color: transparent;
-}
-
-.projectField:has(select:valid) {
-  border-bottom-color: var(--color-text-secondary);
-}
-
-.projectField:has(select:enabled):hover label,
-.projectField:has(select:enabled):hover select {
-  color: #171a17;
-}
-
-.projectField::after {
-  content: "";
-  position: absolute;
-  right: 4px;
-  bottom: 25px;
-
-  width: 10px;
-  height: 10px;
-
-  border-right: 2px solid #171a17;
-  border-bottom: 2px solid #171a17;
-
-  transform: rotate(45deg);
-  opacity: 0;
-  pointer-events: none;
-
-  transition: opacity var(--transition-fast);
-}
-
-.projectField:has(select:enabled):hover::after,
-.projectField:has(select:enabled:focus)::after {
-  opacity: 1;
-}
-
-.projectField:has(select:disabled) {
-  border-bottom-color: transparent;
-}
-
-.projectField:has(select:disabled)::after {
-  opacity: 0;
-}
-
-.projectField {
-  position: relative;
-  border-bottom: 2px solid transparent;
 }
 
 .projectTrigger {
@@ -328,25 +255,22 @@
   line-height: 120%;
   text-align: left;
 
-  color: #a4a49e;
+  color: var(--color-placeholder);
   cursor: pointer;
 
   transition: color var(--transition-fast);
 }
 
 .projectTrigger:disabled {
-  color: #a4a49e;
+  color: var(--color-muted);
   opacity: 1;
   cursor: not-allowed;
 }
 
 .projectTrigger:enabled:hover,
-.projectTrigger[aria-expanded="true"] {
-  color: #171a17;
-}
-
+.projectTrigger[aria-expanded="true"],
 .projectTrigger[data-selected="true"] {
-  color: #171a17;
+  color: var(--color-ink);
 }
 
 .projectArrow {
@@ -354,14 +278,16 @@
   width: 10px;
   height: 10px;
 
-  border-right: 2px solid #171a17;
-  border-bottom: 2px solid #171a17;
+  border-right: 2px solid var(--color-ink);
+  border-bottom: 2px solid var(--color-ink);
 
   transform: rotate(45deg) translateY(-3px);
   transform-origin: center;
   opacity: 0;
 
-  transition: transform var(--transition-fast), opacity var(--transition-fast);
+  transition:
+    transform var(--transition-fast),
+    opacity var(--transition-fast);
 }
 
 .projectTrigger:enabled:hover .projectArrow,
@@ -375,7 +301,7 @@
 
 .projectField:has(.projectTrigger[aria-expanded="true"]),
 .projectField:has(.projectTrigger[data-selected="true"]) {
-  border-bottom-color: #171a17;
+  border-bottom-color: var(--color-ink);
 }
 
 .projectOptions {
@@ -405,7 +331,7 @@
   line-height: 120%;
   text-align: left;
 
-  color: #a4a49e;
+  color: var(--color-placeholder);
   cursor: pointer;
 
   transition: color var(--transition-fast);
@@ -413,26 +339,20 @@
 
 .projectOptions button:hover,
 .projectOptions button[aria-selected="true"] {
-  color: #171a17;
+  color: var(--color-ink);
   background: transparent;
 }
 
 .projectField:has(.projectTrigger:disabled) label {
-  color: #d9ddd5;
-}
-
-.projectTrigger:disabled {
-  color: #d9ddd5;
-  opacity: 1;
-  cursor: not-allowed;
+  color: var(--color-muted);
 }
 
 @media (max-width: 1440px) {
   .contacts {
-    padding: 110px 0;
+    padding-block: 110px;
   }
 
-  .container {
+  .inner {
     gap: 65px;
   }
 
@@ -451,11 +371,11 @@
 
 @media (max-width: 900px) and (min-width: 601px) {
   .contacts {
-    height: auto;
-    padding: 70px 0;
+    min-height: 0;
+    padding-block: 70px;
   }
 
-  .container {
+  .inner {
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
     align-items: start;
     gap: 28px;
@@ -499,7 +419,6 @@
   }
 
   .field input,
-  .field select,
   .field textarea,
   .projectTrigger {
     font-size: 14px;
@@ -511,12 +430,6 @@
 
   .projectOptions button {
     font-size: 14px;
-  }
-
-  .projectField::after {
-    bottom: 19px;
-    width: 8px;
-    height: 8px;
   }
 
   .projectArrow {
@@ -536,11 +449,11 @@
 
 @media (max-width: 600px) {
   .contacts {
-    height: auto;
-    padding: 60px 0;
+    min-height: 0;
+    padding-block: 60px;
   }
 
-  .container {
+  .inner {
     display: flex;
     flex-direction: column;
     gap: 0;
@@ -590,7 +503,6 @@
   }
 
   .field input,
-  .field select,
   .field textarea,
   .projectTrigger {
     font-size: 15px;
@@ -602,12 +514,6 @@
 
   .projectOptions button {
     font-size: 15px;
-  }
-
-  .projectField::after {
-    bottom: 20px;
-    width: 8px;
-    height: 8px;
   }
 
   .projectArrow {
@@ -640,10 +546,10 @@
 
 @media (max-width: 375px) {
   .contacts {
-    padding: 52px 0;
+    padding-block: 52px;
   }
 
-  .container {
+  .inner {
     padding-inline: 16px;
   }
 
@@ -670,7 +576,6 @@
   }
 
   .field input,
-  .field select,
   .field textarea,
   .projectTrigger {
     font-size: 14px;
@@ -703,10 +608,10 @@
 
 @media (max-width: 340px) {
   .contacts {
-    padding: 44px 0;
+    padding-block: 44px;
   }
 
-  .container {
+  .inner {
     padding-inline: 12px;
   }
 
@@ -734,7 +639,6 @@
   }
 
   .field input,
-  .field select,
   .field textarea,
   .projectTrigger {
     font-size: 13px;

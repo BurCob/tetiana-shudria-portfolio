@@ -74,8 +74,6 @@ export default function SkillsCloud({ skills }: SkillsCloudProps) {
         -0.07, 0.05, -0.04, 0.08, -0.06, 0.03, -0.09, 0.06, -0.03, 0.07, -0.05,
       ];
 
-      const verticalOffsets = [-12, 5, -7, 10, -4, 8, -10, 4, -6, 11, -3];
-
       const items = elements.map((element, index) => {
         const itemWidth = element.offsetWidth;
         const itemHeight = element.offsetHeight;
@@ -184,7 +182,7 @@ export default function SkillsCloud({ skills }: SkillsCloudProps) {
       isRunning = true;
 
       let lastTime = performance.now();
-      let startTime = lastTime;
+      const startTime = lastTime;
       let settledFrames = 0;
 
       const animate = (time: number) => {

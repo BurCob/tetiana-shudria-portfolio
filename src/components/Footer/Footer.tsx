@@ -1,40 +1,31 @@
+import ArrowIcon from "@/components/ArrowIcon/ArrowIcon";
+import Container from "@/components/Container/Container";
+import { FOOTER_LINKS, NAV_HREFS } from "@/config/site";
+import { localePath, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries";
 import css from "./Footer.module.css";
 
-const nav = [
-  { label: "Проєкти", href: "#projects" },
-  { label: "Послуги", href: "#services" },
-  { label: "Про мене", href: "#about" },
-  { label: "Контакти", href: "#contacts" },
-];
-
-const contacts = [
-  { label: "Behance", href: "https://www.behance.net/sudratetana" },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/shudriatetiana?utm_source=share_via&utm_content=profile&utm_medium=member_android",
-  },
-  { label: "Telegram", href: "https://t.me/TetyanaShudrya" },
-  {
-    label: "CV",
-    href: "https://drive.google.com/file/d/1DeG_dGf9cE2VC6kzQdsX6a9UTClFZ0Sh/view?usp=drivesdk",
-  },
-];
-
-export default function Footer() {
+export default function Footer({
+  copy,
+  locale,
+}: {
+  copy: Dictionary;
+  locale: Locale;
+}) {
   return (
     <footer className={css.footer}>
-      <div className={css.container}>
+      <Container className={css.inner}>
         <div className={css.left}>
           <div className={css.identity}>
-            <a href="/" className={css.name}>
+            <a href={localePath(locale)} className={css.name}>
               <span>TETIANA SHUDRIA</span>
             </a>
           </div>
 
           <nav className={css.nav}>
-            {nav.map((item) => (
+            {NAV_HREFS.map((item) => (
               <a key={item.href} href={item.href} className={css.navLink}>
-                {item.label}
+                {copy.header.nav[item.id]}
               </a>
             ))}
           </nav>
@@ -42,12 +33,12 @@ export default function Footer() {
         </div>
 
         <div className={css.right}>
-          <h2 className={css.specialty}>UI/UX DESIGNER</h2>
+          <p className={css.specialty}>{copy.footer.specialty}</p>
 
           <div className={css.contacts}>
-            {contacts.map((item) => (
+            {FOOTER_LINKS.map((item) => (
               <a
-                key={item.label}
+                key={item.id}
                 href={item.href}
                 className={css.contactLink}
                 target="_blank"
@@ -55,28 +46,13 @@ export default function Footer() {
               >
                 {item.label}
                 <span aria-hidden="true">
-                  <svg
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M4 12H20M13 19L20 12L13 5"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                  <ArrowIcon />
                 </span>
               </a>
             ))}
           </div>
         </div>
-      </div>
+      </Container>
     </footer>
   );
 }

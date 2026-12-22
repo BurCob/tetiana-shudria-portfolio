@@ -1,58 +1,66 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useState } from "react";
+import ArrowCta from "@/components/ArrowCta/ArrowCta";
+import ArrowIcon from "@/components/ArrowIcon/ArrowIcon";
+import Container from "@/components/Container/Container";
+import { useLocale } from "@/i18n/LocaleProvider";
+import ProjectCard from "./ProjectCard";
 import css from "./Projects.module.css";
-import Link from "next/link";
 
-const projects = [
+const projectMedia = [
   {
     slug: "vona",
-    title: "VONA",
     images: [
       "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto,q_auto/Project_Cover_pudpn8.png",
       "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto,q_auto/Rectangle_3_m21v5g.png",
       "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto,q_auto/Rectangle_4_w2a9ss.png",
       "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto,q_auto/Rectangle_5_cwvezg.png",
     ],
-    description:
-      "Дизайн сайту для косметолога з акцентом на естетику, довіру та індивідуальний підхід.",
     tags: ["Website Design", "Landing Page", "Client Project"],
     caseUrl:
       "https://www.behance.net/gallery/231494205/VONA-Website-design-for-cosmetologist",
   },
   {
     slug: "velika-krucha",
-    title: "Готель «Велика Круча»",
     images: [
       "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto/q_auto/Project_Cover_1_s1fo9g.png",
       "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto/q_auto/Rectangle_6_1_eznwga.png",
       "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto/q_auto/Rectangle_7_1_edi8jc.png",
       "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto/q_auto/Rectangle_8_djncfq.png",
     ],
-    description:
-      "Оновлення сайту для створення сучасного та зручного інтерфейсу, що підкреслює унікальність комплексу, його історичну й культурну цінність та відкриває нові можливості для взаємодії з аудиторією.",
     tags: ["Website Design", "Landing Page", "Redesign", "Study case"],
     caseUrl: "https://www.behance.net/gallery/217497139/Velyka-Krucha",
   },
   {
     slug: "pyriatyn",
-    title: "Готель «Пирятин»",
     images: [
       "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto/q_auto/Project_Cover_2_zgmeqg.png",
       "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto/q_auto/Rectangle_9_vj80b4.png",
       "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto/q_auto/Rectangle_10_npdekn.png",
       "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto/q_auto/Rectangle_11_xfbbuv.png",
     ],
-    description:
-      "Редизайн сайту готелю «Пирятин» — проєкт зі створення сучасного та зручного вебінтерфейсу, який поєднує елегантну естетику, атмосферу затишку та просту навігацію.",
     tags: ["Website Design", "Landing Page", "Redesign", "Study case"],
     caseUrl:
       "https://www.behance.net/gallery/256096045/Hotel-Pyryatyn-Landing-Page",
   },
-];
+] as const;
 
 export default function Projects() {
+  const { dictionary } = useLocale();
+  const copy = dictionary.projects;
+
+  const projects = projectMedia.map((media) => {
+    const localized = copy.items.find((item) => item.slug === media.slug);
+
+    return {
+      ...media,
+      title: localized?.title ?? media.slug,
+      description: localized?.description ?? "",
+    };
+  });
+
   const [activeIndex, setActiveIndex] = useState(0);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [outgoingImage, setOutgoingImage] = useState<string | null>(null);
@@ -60,7 +68,6 @@ export default function Projects() {
   const [showAllProjects, setShowAllProjects] = useState(false);
 
   const activeProject = projects[activeIndex];
-
   const activeImage = activeProject.images[activeImageIndex];
 
   const changeImage = (direction: "next" | "prev") => {
@@ -76,22 +83,10 @@ export default function Projects() {
     );
   };
 
-  const nextImage = () => changeImage("next");
-  const previousImage = () => changeImage("prev");
-
   const selectProject = (index: number) => {
     setActiveIndex(index);
     setActiveImageIndex(0);
     setOutgoingImage(null);
-  };
-
-  const previewListRef = useRef<HTMLDivElement>(null);
-
-  const scrollPreviews = (direction: -1 | 1) => {
-    previewListRef.current?.scrollBy({
-      left: direction * 366,
-      behavior: "smooth",
-    });
   };
 
   const nextProject = () => {
@@ -109,16 +104,10 @@ export default function Projects() {
 
   return (
     <section className={css.projects} id="projects">
-      <div className={css.container}>
+      <Container className={css.inner}>
         <div className={css.intro}>
-          <h2 className={css.title}>Вибрані проєкти</h2>
-
-          <p className={css.description}>
-            Кожен проєкт — це окрема ідея, пошук рішень і робота над
-            користувацьким досвідом. У цій добірці — сайти та цифрові
-            інтерфейси, створені з увагою до деталей, зручності й візуальної
-            цілісності.
-          </p>
+          <h2 className={css.title}>{copy.title}</h2>
+          <p className={css.description}>{copy.description}</p>
         </div>
 
         <div className={css.navigation}>
@@ -126,7 +115,7 @@ export default function Projects() {
             type="button"
             className={css.navButton}
             onClick={previousProject}
-            aria-label="Попередній проєкт"
+            aria-label={copy.previous}
           >
             <svg
               width="117"
@@ -137,8 +126,8 @@ export default function Projects() {
             >
               <path
                 d="M10.3457 21L1.3457 11L10.3457 1M1.3457 11H115.846"
-                stroke-width="2"
-                stroke-linecap="round"
+                strokeWidth="2"
+                strokeLinecap="round"
                 stroke="currentColor"
               />
             </svg>
@@ -148,7 +137,7 @@ export default function Projects() {
             type="button"
             className={css.navButton}
             onClick={nextProject}
-            aria-label="Наступний проєкт"
+            aria-label={copy.next}
           >
             <svg
               width="117"
@@ -159,8 +148,8 @@ export default function Projects() {
             >
               <path
                 d="M106.5 1L115.5 11L106.5 21M115.5 11L1 11"
-                stroke-width="2"
-                stroke-linecap="round"
+                strokeWidth="2"
+                strokeLinecap="round"
                 stroke="currentColor"
               />
             </svg>
@@ -199,7 +188,7 @@ export default function Projects() {
               >
                 <Image
                   src={activeImage}
-                  alt={`${activeProject.title} — зображення ${
+                  alt={`${activeProject.title} — ${copy.imageLabel} ${
                     activeImageIndex + 1
                   }`}
                   fill
@@ -211,8 +200,8 @@ export default function Projects() {
               <button
                 type="button"
                 className={`${css.imageNavButton} ${css.imagePrev}`}
-                onClick={previousImage}
-                aria-label="Попереднє зображення"
+                onClick={() => changeImage("prev")}
+                aria-label={copy.previousImage}
               >
                 <svg
                   width="14"
@@ -223,7 +212,7 @@ export default function Projects() {
                 >
                   <path
                     d="M0.75 0.750122L12.75 19.5001L0.75 36.7501"
-                    stroke="#171A17"
+                    stroke="currentColor"
                     strokeWidth="1.5"
                     strokeLinecap="round"
                   />
@@ -233,8 +222,8 @@ export default function Projects() {
               <button
                 type="button"
                 className={`${css.imageNavButton} ${css.imageNext}`}
-                onClick={nextImage}
-                aria-label="Наступне зображення"
+                onClick={() => changeImage("next")}
+                aria-label={copy.nextImage}
               >
                 <svg
                   width="14"
@@ -245,7 +234,7 @@ export default function Projects() {
                 >
                   <path
                     d="M0.75 0.750122L12.75 19.5001L0.75 36.7501"
-                    stroke="#171A17"
+                    stroke="currentColor"
                     strokeWidth="1.5"
                     strokeLinecap="round"
                   />
@@ -254,76 +243,40 @@ export default function Projects() {
             </div>
 
             <div className={css.projectInfo}>
-              <div className={css.projectText}>
-                <h3 className={css.projectTitle}>{activeProject.title}</h3>
+              <ProjectCard
+                project={{
+                  slug: activeProject.slug,
+                  title: activeProject.title,
+                  description: activeProject.description,
+                  tags: activeProject.tags,
+                  caseUrl: activeProject.caseUrl,
+                  image: activeProject.images[0],
+                }}
+                viewCaseLabel={copy.viewCase}
+              />
 
-                <p className={css.projectDescription}>
-                  {activeProject.description}
-                </p>
-
-                <div className={css.tags}>
-                  {activeProject.tags.map((tag) => (
-                    <span className={css.tag} key={tag}>
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <Link
+              <ArrowCta
                 href={activeProject.caseUrl}
+                variant="muted"
                 className={css.caseButton}
-                target="_blank"
-                rel="noopener noreferrer"
+                external
               >
-                <span>ПЕРЕГЛЯНУТИ КЕЙС</span>
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M4 12H20M13 19L20 12L13 5"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </Link>
+                {copy.viewCase}
+              </ArrowCta>
 
               <button
                 type="button"
                 className={css.showAllButton}
                 onClick={() => setShowAllProjects((prev) => !prev)}
               >
-                <span>ПЕРЕГЛЯНУТИ ВСІ</span>
-
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M4 12H20M13 19L20 12L13 5"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                <span>{showAllProjects ? copy.hideAll : copy.viewAll}</span>
+                <ArrowIcon />
               </button>
             </div>
           </div>
 
           <div className={css.previewRail}>
-            <div className={css.previewList} ref={previewListRef}>
+            <div className={css.previewList}>
               {previewProjects.map((project) => {
                 const index = projects.findIndex(
                   (item) => item.slug === project.slug
@@ -334,8 +287,8 @@ export default function Projects() {
                     type="button"
                     className={css.preview}
                     key={project.slug}
-                    onClick={() => setActiveIndex(index)}
-                    aria-label={`Відкрити проєкт ${project.title}`}
+                    onClick={() => selectProject(index)}
+                    aria-label={`${copy.openProject} ${project.title}`}
                   >
                     <div className={css.previewImage}>
                       <Image
@@ -349,9 +302,8 @@ export default function Projects() {
 
                     <div className={css.previewInfo}>
                       <span className={css.previewTitle}>{project.title}</span>
-
                       <span className={css.previewCategory}>
-                        Website Design
+                        {copy.category}
                       </span>
                     </div>
                   </button>
@@ -364,65 +316,23 @@ export default function Projects() {
         {showAllProjects && (
           <div className={css.allProjects}>
             {projects.map((project) => (
-              <article className={css.allProjectCard} key={project.slug}>
-                <div className={css.allProjectImage}>
-                  <Image
-                    src={project.images[0]}
-                    alt={project.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 90vw"
-                    className={css.image}
-                  />
-                </div>
-
-                <div className={css.allProjectInfo}>
-                  <div className={css.allProjectText}>
-                    <h3 className={css.projectTitle}>{project.title}</h3>
-
-                    <p className={css.projectDescription}>
-                      {project.description}
-                    </p>
-
-                    <div className={css.tags}>
-                      {project.tags.map((tag) => (
-                        <span className={css.tag} key={tag}>
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <Link
-                    href={project.caseUrl}
-                    className={css.caseButton}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span>ПЕРЕГЛЯНУТИ КЕЙС</span>
-
-                    <svg
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M4 12H20M13 19L20 12L13 5"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </Link>
-                </div>
-              </article>
+              <ProjectCard
+                key={project.slug}
+                variant="all"
+                viewCaseLabel={copy.viewCase}
+                project={{
+                  slug: project.slug,
+                  title: project.title,
+                  description: project.description,
+                  tags: project.tags,
+                  caseUrl: project.caseUrl,
+                  image: project.images[0],
+                }}
+              />
             ))}
           </div>
         )}
-      </div>
+      </Container>
     </section>
   );
 }

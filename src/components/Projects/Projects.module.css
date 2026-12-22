@@ -5,12 +5,7 @@
   color: var(--color-black);
 }
 
-.container {
-  width: 100%;
-  max-width: 1920px;
-  margin-inline: auto;
-  padding-inline: var(--container-padding);
-  box-sizing: border-box;
+.inner {
   overflow: visible;
 }
 
@@ -97,6 +92,27 @@
   background-color: var(--color-border);
 }
 
+.imageLayer {
+  position: absolute;
+  inset: 0;
+}
+
+.imageEnterNext {
+  animation: enterFromRight 0.45s ease both;
+}
+
+.imageExitNext {
+  animation: exitToLeft 0.45s ease both;
+}
+
+.imageEnterPrev {
+  animation: enterFromLeft 0.45s ease both;
+}
+
+.imageExitPrev {
+  animation: exitToRight 0.45s ease both;
+}
+
 .image {
   object-fit: cover;
   transition: transform 0.4s ease;
@@ -150,7 +166,7 @@
 .tag {
   padding: 5px 8px;
   border-radius: 3px;
-  background-color: #eff0eb;
+  background-color: var(--color-chip);
 
   font-family: var(--font-manrope), sans-serif;
   font-size: 11px;
@@ -169,8 +185,8 @@
   padding: 0 22px;
   flex-shrink: 0;
 
-  border-radius: 12px;
-  background-color: #eff0eb;
+  border-radius: var(--radius-cta);
+  background-color: var(--color-chip);
 
   font-family: var(--font-oswald), sans-serif;
   font-weight: 500;
@@ -190,15 +206,6 @@
 .caseButton:active {
   background-color: var(--color-accent-hover);
   transform: translateY(-2px);
-}
-
-.caseArrow {
-  font-size: 22px;
-  transition: transform var(--transition-fast);
-}
-
-.caseButton:hover .caseArrow {
-  transform: translateX(5px);
 }
 
 .previewList {
@@ -278,51 +285,6 @@
   width: 100%;
 }
 
-.previewControls {
-  position: absolute;
-  z-index: 3;
-  top: -48px;
-  right: 0;
-
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.previewControl {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 36px;
-  height: 32px;
-
-  border: none;
-  background: transparent;
-
-  font-size: 24px;
-  color: var(--color-black);
-  cursor: pointer;
-
-  transition: color var(--transition-fast), transform var(--transition-fast);
-}
-
-.previewControl:hover {
-  color: var(--color-text-secondary);
-}
-
-.previewControl:first-child:hover {
-  transform: translateX(-3px);
-}
-
-.previewControl:last-child:hover {
-  transform: translateX(3px);
-}
-
-.mainImage {
-  position: relative;
-}
-
 .imageNavButton {
   position: absolute;
   top: 50%;
@@ -383,7 +345,7 @@
 }
 
 @media (max-width: 1200px) {
-  .container {
+  .inner {
     padding-inline: 60px;
   }
 
@@ -548,7 +510,7 @@
 }
 
 @media (max-width: 900px) {
-  .container {
+  .inner {
     padding-inline: 40px;
   }
 
@@ -586,7 +548,7 @@
 }
 
 @media (max-width: 600px) {
-  .container {
+  .inner {
     padding-inline: 24px;
   }
 
@@ -668,8 +630,8 @@
     padding: 0 22px;
 
     border: none;
-    border-radius: 12px;
-    background-color: #eff0eb;
+    border-radius: var(--radius-cta);
+    background-color: var(--color-chip);
 
     font-size: 16px;
   }
@@ -701,7 +663,7 @@
 }
 
 @media (max-width: 390px) {
-  .container {
+  .inner {
     padding-inline: 20px;
   }
 
@@ -728,7 +690,7 @@
 }
 
 @media (max-width: 360px) {
-  .container {
+  .inner {
     padding-inline: 16px;
   }
 
@@ -754,6 +716,15 @@
 
   .mainImage {
     aspect-ratio: 1;
+  }
+}
+
+@keyframes imageFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 
