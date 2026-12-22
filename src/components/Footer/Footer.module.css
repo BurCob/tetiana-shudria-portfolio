@@ -164,6 +164,7 @@
 
   .contactLink {
     gap: 10px;
+    text-align: right;
   }
 
   .contactLink span {
@@ -234,6 +235,10 @@
 
   .contacts {
     grid-area: contacts;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
     gap: 12px;
   }
 
@@ -244,7 +249,9 @@
   }
 
   .contactLink {
-    justify-content: flex-start;
+    display: flex;
+    align-items: center;
+    width: 100%;
     gap: 8px;
     text-align: left;
   }
@@ -273,7 +280,8 @@
 @media (max-width: 375px) {
   .inner {
     padding: 36px 16px;
-    gap: 24px;
+    column-gap: 16px;
+    row-gap: 24px;
   }
 
   .left {

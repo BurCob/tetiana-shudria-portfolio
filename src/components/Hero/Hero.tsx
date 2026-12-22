@@ -41,8 +41,10 @@ export default function Hero({ copy }: { copy: Dictionary["hero"] }) {
 
         <div className={css.imageWrapper}>
           <Image
-            src={HERO_IMAGE_URL}
-            alt={copy.imageAlt}
+
+            src="https://res.cloudinary.com/dprfmsunw/image/upload/f_auto/q_auto/portrait_yktloe.png"
+            alt="Tetiana Shudria"
+
             width={385}
             height={505}
             className={css.image}
@@ -53,3 +55,5 @@ export default function Hero({ copy }: { copy: Dictionary["hero"] }) {
     </section>
   );
 }
+
+//test

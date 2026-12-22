@@ -7,11 +7,38 @@ import Container from "@/components/Container/Container";
 import { useLocale } from "@/i18n/LocaleProvider";
 import css from "./Services.module.css";
 
-const serviceImages = [
-  "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto/q_auto/Service_Image_4_ytukjd.png",
-  "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto/q_auto/Service_Image_hwjdul.png",
-  "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto/q_auto/Service_Image_1_rmdxpg.png",
-  "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto/q_auto/Service_Image_2_iuni4o.png",
+const services = [
+  {
+    title: "Дизайн лендингу",
+    description:
+      "Для презентації одного продукту, послуги або спеціальної пропозиції на одній сторінці.",
+    image:
+      "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto/q_auto/Service_Image_4_ytukjd.png",
+    imageAlt: "Дизайн лендингу",
+  },
+  {
+    title: "Дизайн онлайн-сервісів",
+    description:
+      "Для платформ, де користувачі реєструються, керують своїми даними, замовленнями та іншими функціями.",
+    image:
+      "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto/q_auto/Service_Image1_mrzuxm.png",
+    imageAlt: "Дизайн онлайн-сервісу",
+  },
+  {
+    title: "Редизайн сайту",
+    description:
+      "Для оновлення застарілого дизайну, покращення структури та зручності наявного сайту.",
+    image:
+      "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto/q_auto/Service_Image_1_rmdxpg.png",
+    imageAlt: "Редизайн сайту",
+  },
+  {
+    title: "Дизайн мобільного застосунку",
+    description: "Для цифрових продуктів, якими користуються зі смартфона.",
+    image:
+      "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto/q_auto/Service_Image_2_iuni4o.png",
+    imageAlt: "Дизайн мобільного застосунку",
+  },
 ] as const;
 
 export default function Services() {
@@ -68,6 +95,18 @@ export default function Services() {
       mobileQuery.removeEventListener("change", observeServices);
     };
   }, []);
+
+  useEffect(() => {
+    const mobileQuery = window.matchMedia("(max-width: 600px)");
+
+    if (mobileQuery.matches) return;
+
+    const interval = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % services.length);
+    }, 4000);
+
+    return () => window.clearInterval(interval);
+  }, [activeIndex]);
 
   const handleServiceClick = (index: number) => {
     setActiveIndex(index);
