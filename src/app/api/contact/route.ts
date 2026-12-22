@@ -54,7 +54,10 @@ export async function POST(request: Request) {
     }
 
     const transporter = nodemailer.createTransport({
-      service: "gmail",
+      host: process.env.SMTP_HOST || "smtp.zoho.eu",
+      port: Number(process.env.SMTP_PORT || 587),
+      secure: false,
+      requireTLS: true,
       auth: {
         user: smtpUser,
         pass: smtpPassword.replace(/\s/g, ""),
