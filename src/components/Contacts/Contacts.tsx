@@ -86,6 +86,21 @@ export default function Contacts() {
     setIsSubmitting(true);
 
     try {
+      const pageUrl = window.location.href;
+      const searchParams = new URLSearchParams(window.location.search);
+      const utm: Record<string, string> = {};
+
+      for (const key of [
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_term",
+        "utm_content",
+      ]) {
+        const value = searchParams.get(key);
+        if (value) utm[key] = value;
+      }
+
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
@@ -98,6 +113,8 @@ export default function Contacts() {
           project: data.get("project"),
           message: data.get("message"),
           locale,
+          pageUrl,
+          ...(Object.keys(utm).length ? { utm } : {}),
         }),
       });
 

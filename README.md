@@ -26,7 +26,7 @@ Live site: [https://tetiana-shudria-portfolio.burcob.online](https://tetiana-shu
 
 - Single-page portfolio with projects, services, process, about, and contact sections
 - Working `UA / ENG` switcher that keeps the current section anchor
-- Contact form with client and server validation
+- Contact form with client and server validation, SMTP delivery, and optional CRM webhook forwarding
 - Technical SEO for both locales: canonical URLs, hreflang, Open Graph, Twitter cards, JSON-LD, sitemap, and robots
 
 ## Getting started
@@ -40,13 +40,22 @@ Open [http://localhost:3000](http://localhost:3000) for Ukrainian or [http://loc
 
 ### Contact form environment
 
-The contact API sends mail through Gmail SMTP. Create a `.env.local` file:
+The contact API sends mail through SMTP and can also forward each valid submission to the BurCob Workspace CRM. Copy `.env.example` to `.env.local`:
 
 ```bash
-SMTP_USER=your-gmail-address
+SMTP_HOST=smtp.zoho.eu
+SMTP_PORT=587
+SMTP_USER=your-mailbox-address
 SMTP_APP_PASSWORD=your-app-password
 CONTACT_EMAIL=inbox-for-enquiries
+
+# Optional. Both values are required to forward leads to the CRM.
+# Example: https://kanban.burcob.online/api/crm/inbound/{sourceId}
+CRM_WEBHOOK_URL=
+CRM_WEBHOOK_TOKEN=
 ```
+
+`CRM_WEBHOOK_URL` and `CRM_WEBHOOK_TOKEN` are server-only. Do not prefix them with `NEXT_PUBLIC_`, and do not expose them in client code, logs, or API responses. When both are set, each valid `POST /api/contact` submission is forwarded server-to-server with a 7-second timeout. SMTP stays the backup channel: a CRM failure does not fail the form when email succeeds, and a CRM `201` still returns success when SMTP is unavailable or fails. If either CRM variable is missing, forwarding is skipped.
 
 ## Scripts
 
@@ -56,6 +65,8 @@ CONTACT_EMAIL=inbox-for-enquiries
 | `npm run build` | Create a production build |
 | `npm run start` | Serve the production build |
 | `npm run lint` | Run ESLint |
+| `npx tsc --noEmit` | Typecheck |
+| `npm test` | Run CRM webhook unit tests |
 
 ## Project structure
 

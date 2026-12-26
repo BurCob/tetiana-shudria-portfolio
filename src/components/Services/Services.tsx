@@ -44,7 +44,8 @@ const services = [
 export default function Services() {
   const { dictionary } = useLocale();
   const copy = dictionary.services;
-  const services = copy.items.map((item, index) => ({
+  const serviceImages = services.map((service) => service.image);
+  const localizedServices = copy.items.map((item, index) => ({
     ...item,
     image: serviceImages[index],
   }));
@@ -54,7 +55,7 @@ export default function Services() {
 
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  const activeService = services[activeIndex];
+  const activeService = localizedServices[activeIndex];
 
   useEffect(() => {
     const mobileQuery = window.matchMedia("(max-width: 600px)");
@@ -102,7 +103,7 @@ export default function Services() {
     if (mobileQuery.matches) return;
 
     const interval = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % services.length);
+      setActiveIndex((current) => (current + 1) % localizedServices.length);
     }, 4000);
 
     return () => window.clearInterval(interval);
@@ -123,7 +124,7 @@ export default function Services() {
           </div>
 
           <div className={css.serviceList}>
-            {services.map((service, index) => {
+            {localizedServices.map((service, index) => {
               const isActive = activeIndex === index;
               const isRevealed = index < revealedCount;
 
