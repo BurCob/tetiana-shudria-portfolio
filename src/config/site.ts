@@ -4,7 +4,7 @@ export const SITE_NAME = "Tetiana Shudria Portfolio";
 
 export const PERSON_NAME = "Tetiana Shudria";
 
-export const PERSON_NAME_UK = "Тетяна Шудрія";
+export const PERSON_NAME_UK = "Тетяна Шудря";
 
 export const GOOGLE_SITE_VERIFICATION =
   "J84X6ezOA1kFJcJ3AwBq5vjTyHLvPcf9Pc4g_u95bKw";
