@@ -21,7 +21,7 @@ const services = [
     description:
       "Для платформ, де користувачі реєструються, керують своїми даними, замовленнями та іншими функціями.",
     image:
-      "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto/q_auto/Service_Image1_mrzuxm.png",
+      "https://res.cloudinary.com/dprfmsunw/image/upload/f_auto/q_auto/Service_Image_hwjdul.png",
     imageAlt: "Дизайн онлайн-сервісу",
   },
   {
